@@ -1,0 +1,81 @@
+# saga
+
+A [Claude Code](https://claude.com/claude-code) skill for topic research in
+an [Obsidian](https://obsidian.md) vault. You name a topic, and Claude
+researches it, checks every claim against at least two sources, and writes
+the note in the shape your vault uses for that area: a summary first, how
+the parts connect, what to do, material for presentations, and the sources.
+A diagram comes with it by default, a deck when you ask.
+
+The name is Sága's, the Norse goddess who tells Odin what she knows.
+
+## What it does
+
+- **Asks only what the topic leaves open**: the area, the scope or the
+  reader, one question at a time, and none when the request already answers it.
+- **Checks before it writes.** Every substantive claim rests on two
+  independent sources read in the same session, named in the sentence with
+  their date. A single-sourced claim says so. Versions, prices and limits
+  carry the date they were checked against.
+- **Writes in the area's shape and language**, from the area's template when
+  there is one, and upgrades an existing note instead of writing a second
+  one. Note types that something else reads, such as a reference note a
+  script parses, keep their shape.
+- **Hands decisions on.** A question that picks between options goes to the
+  vault's decision role, and the topic note names it as open.
+- **Draws one diagram per topic** with the
+  [diagram](https://github.com/nemesis398/diagram) skill, in the area's
+  design profile, rendered and looked at before it is embedded. A work
+  profile can come from a private plugin.
+- **Builds a deck on request** through the deck skill the config names for
+  the profile, starting from the note's presentation section.
+- **Checks images and text for names.** Customer names, mail addresses, host
+  names, IP addresses, URLs and credentials stop an upload, and the skill
+  asks you to crop or black them out.
+
+## Install
+
+In Claude Code, add the repository as a marketplace and install the plugin:
+
+```text
+/plugin marketplace add nemesis398/saga
+/plugin install saga@saga
+```
+
+The skill is plain text and needs no runtime. Diagrams need the `diagram`
+plugin. On claude.ai it works through a vault connector that can read and
+write notes; images need the connector's upload tool.
+
+## Configuration
+
+The skill reads one JSON file in your vault, `AI/vault-roles.json` by
+default, or a path the vault's own instructions name. The file is shared
+between vault roles: `areas` describes your vault, and each role has its own
+key. [config.example.json](config.example.json) shows every key. Keep dot
+names out of the path: a vault connector that refuses dot files cannot read
+`.vault-roles.json`.
+
+| Key | Meaning |
+| --- | --- |
+| `areas.<name>.folder` | the area's folder, relative to the vault root |
+| `areas.<name>.language` | `de` or `en`, the language of the area's notes |
+| `areas.<name>.shape` | a sentence on how the area's notes look |
+| `saga.areas` | the areas the skill may write to, a subset of `areas` |
+| `saga.design.<area>` | the design profile for the area's diagrams and decks, such as `catppuccin` |
+| `saga.templates.<area>` | optional: a template note for a topic in that area |
+| `saga.noteType` | the `type` property of a topic note, `concept` by default |
+| `saga.keepTypes` | note types the skill never reshapes |
+| `saga.diagrams` | the folder for diagrams |
+| `saga.attachments` | the folder for images; `{area}` stands for the area's name |
+| `saga.provenance` | optional: the frontmatter key that gets `saga/<date>` |
+| `saga.decisions` | optional: the role or skill that writes decision notes |
+| `saga.decks.<profile>` | optional: the skill that builds a deck in that profile |
+| `saga.check` | optional: a command that checks the vault |
+
+When the file cannot be read, the skill names the path it tried and asks
+where the config lives. Without `areas` or `saga` in it, the skill stops and
+names the missing key.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

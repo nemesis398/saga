@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "saga",
+  "owner": {
+    "name": "nemesis398",
+    "url": "https://github.com/nemesis398"
+  },
+  "metadata": {
+    "description": "The saga skill for Claude Code, as a marketplace of one."
+  },
+  "plugins": [
+    {
+      "name": "saga",
+      "source": "./",
+      "description": "Topic research with checked sources, written into an Obsidian vault in each area's shape."
+    }
+  ]
+}

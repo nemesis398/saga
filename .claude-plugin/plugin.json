@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "saga",
+  "version": "0.1.0",
+  "description": "Topic research in an Obsidian vault: researches one topic, checks every claim against at least two sources, and writes the note in its area's shape with a diagram.",
+  "author": {
+    "name": "nemesis398",
+    "url": "https://github.com/nemesis398"
+  },
+  "homepage": "https://github.com/nemesis398/saga",
+  "repository": "https://github.com/nemesis398/saga",
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "research",
+    "notes",
+    "sources"
+  ]
+}

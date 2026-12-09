@@ -1,0 +1,32 @@
+{
+  "areas": {
+    "Work": {
+      "folder": "Work",
+      "language": "de",
+      "shape": "Concept notes with a summary, a diagram and links to runbooks."
+    },
+    "Home": {
+      "folder": "Home",
+      "language": "en",
+      "shape": "One note per machine or service, concept notes beside them."
+    },
+    "Journal": {
+      "folder": "Journal",
+      "language": "en",
+      "shape": "Dated private notes; no role writes here."
+    }
+  },
+  "saga": {
+    "areas": ["Work", "Home"],
+    "design": { "Work": "work", "Home": "catppuccin" },
+    "templates": { "Work": "templates/Work Topic.md" },
+    "noteType": "concept",
+    "keepTypes": ["transaction"],
+    "diagrams": "Diagrams",
+    "attachments": "attachments/{area}",
+    "provenance": "generated",
+    "decisions": "dossier",
+    "decks": { "work": "work-deck" },
+    "check": "notes-lint"
+  }
+}
