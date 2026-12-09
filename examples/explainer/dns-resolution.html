@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How DNS resolution works</title>
+<style>
+  :root{--base:#1e1e2e;--mantle:#181825;--surface:#313244;--text:#cdd6f4;--sub:#a6adc8;--blue:#89b4fa;--green:#a6e3a1}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--base);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+  main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+  h1{font-size:clamp(1.5rem,5vw,2.25rem);line-height:1.2;margin:0 0 .5rem;color:var(--blue)}
+  h2{font-size:1.25rem;margin:2rem 0 .5rem;color:var(--green)}
+  .lead{color:var(--sub);margin:0 0 1.25rem}
+  figure{margin:0 0 1rem}
+  figure svg{display:block;width:100%;height:auto}
+  ol,ul{padding-left:1.4rem}
+  li{margin:.4rem 0}
+  code{background:var(--surface);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+  footer{margin-top:2rem;color:var(--sub);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>How DNS resolution works</h1>
+  <p class="lead">A chain of name servers turns <code>example.org</code> into an IP address, and every answer is cached for a time the owner sets.</p>
+  <figure>
+    <svg viewBox="0 0 640 220" role="img" aria-label="A query goes from the application through the stub and recursive resolvers to the root, top-level and authoritative servers, and the answer returns the same way.">
+      <style>
+        text{font:600 15px system-ui,sans-serif;fill:#cdd6f4;text-anchor:middle}
+        .s{font-size:12px;font-weight:400;fill:#a6adc8}
+        .b{fill:#313244;stroke:#89b4fa;stroke-width:2}
+        .r{fill:#313244;stroke:#a6e3a1;stroke-width:2}
+        .a{stroke:#f9e2af;stroke-width:2;fill:none;marker-end:url(#h)}
+      </style>
+      <defs><marker id="h" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f9e2af"/></marker></defs>
+      <rect width="640" height="220" rx="12" fill="#181825"/>
+      <rect class="b" x="20" y="80" width="110" height="60" rx="8"/><text x="75" y="107">Application</text><text class="s" x="75" y="125">asks once</text>
+      <rect class="b" x="170" y="80" width="110" height="60" rx="8"/><text x="225" y="107">Stub</text><text class="s" x="225" y="125">local cache</text>
+      <rect class="b" x="320" y="80" width="110" height="60" rx="8"/><text x="375" y="107">Recursive</text><text class="s" x="375" y="125">does the work</text>
+      <rect class="r" x="500" y="14" width="120" height="50" rx="8"/><text x="560" y="44">Root</text>
+      <rect class="r" x="500" y="85" width="120" height="50" rx="8"/><text x="560" y="115">.org</text>
+      <rect class="r" x="500" y="156" width="120" height="50" rx="8"/><text x="560" y="180">example.org</text>
+      <path class="a" d="M130 110 H168"/><path class="a" d="M280 110 H318"/>
+      <path class="a" d="M430 98 L498 44"/><path class="a" d="M430 110 H498"/><path class="a" d="M430 122 L498 176"/>
+    </svg>
+  </figure>
+  <h2>How it fits together</h2>
+  <ol>
+    <li>The application asks the stub resolver of the operating system.</li>
+    <li>The stub resolver checks its cache and, on a miss, asks the recursive resolver, usually run by the network or the provider.</li>
+    <li>The recursive resolver asks a root server, which answers with the servers for the top-level domain (<code>.org</code>).</li>
+    <li>It asks a server of that top-level domain, which answers with the authoritative servers for <code>example.org</code>.</li>
+    <li>It asks an authoritative server, which answers with the record itself.</li>
+    <li>The recursive resolver caches the record and returns it to the stub resolver, which hands it to the application.</li>
+  </ol>
+  <h2>Things to know</h2>
+  <ul>
+    <li>Each record carries a time to live (TTL). A cache must drop the record when it runs out.</li>
+    <li>Only the authoritative server holds the truth; every other server holds a copy that may be out of date until its TTL ends.</li>
+    <li>A negative answer ("this name does not exist") is cached too.</li>
+  </ul>
+  <footer>Sources: RFC 1034 and RFC 1035.</footer>
+</main>
+</body>
+</html>

@@ -62,6 +62,7 @@ roles: read them if they help, never change them.
 | `saga.provenance` | optional: the frontmatter key that records who wrote the note |
 | `saga.decisions` | optional: the name of the role or skill that writes decision notes |
 | `saga.decks.<profile>` | optional: the skill that builds a deck in that profile |
+| `saga.explainers` | optional: the folder for explainer pages, relative to the vault root |
 | `saga.check` | optional: the vault's check command |
 
 The machine layer stays English in every area: property names, `type`, tags
@@ -209,6 +210,47 @@ A deck with content from a customer or another outside party does not go
 into the vault. Its source stays where the user keeps such work, and the
 topic note may link to it without naming the customer.
 
+## An explainer page, on request
+
+Build an explainer only when the user asks for one, and only from a finished
+note: write or upgrade the note first. The page holds what the note holds and
+nothing more. Do not research again, do not add a fact, an example or a
+number the note lacks, and keep its sources and its single-source marks. When
+the page needs something the note does not say, fix the note and then the
+page.
+
+- **Figure first.** The note's diagram opens the page, as inline SVG or as a
+  PNG embedded in the file. Use the diagram file from `saga.diagrams`; do not
+  redraw it. A note without a diagram gets one first, as in the section on
+  the diagram.
+- **Then the note's sections**, in the note's order and language: the summary
+  as the lead, the steps or parts as headings with short lists.
+- **One self-contained file.** One HTML file with its CSS inline in a
+  `style` element, no script, no external font, image or stylesheet, and a
+  `viewport` meta tag. Colors, fonts and sizes come from the design profile in
+  `saga.design.<area>`, the same one as the diagram. Name the profile only
+  as the config does; when you do not have its palette in a skill or a
+  file, say so and stop instead of inventing one.
+- **Readable at 390 px and 1280 px.** Text at 16 px or more, one column that
+  stops at about 46 rem, the figure scaling with the width and its labels
+  still legible on the phone, and no sideways scrolling. Check both widths
+  in headless Chrome before you publish. Headless Chrome ignores
+  `--window-size` for layout, so load the page in an iframe of the given
+  width and assert that the frame's `clientWidth` equals it and that
+  `scrollWidth` does not exceed it. `examples/explainer/render.py` does this
+  and writes a screenshot per width. Look at both screenshots.
+- **Publish and file.** Where the surface has artifacts (claude.ai), publish
+  the file as an artifact. Write the same file next to the note or into
+  `saga.explainers`, under the note's name with `.html`, through the path that
+  writes the file itself (the connector's `write_note` in a chat, the disk in
+  Claude Code), read it back and compare. Where there are no artifacts, only
+  file it and say so.
+- **The same name rules apply.** Check the page's text and the figure's
+  labels as in the next section before you publish or file anything.
+
+The folder `examples/explainer/` in this repository holds a sample note, the
+page built from it in the Catppuccin palette and the render script.
+
 ## Images and names
 
 Notes in the vault sync to other devices, and some go to colleagues. Before
@@ -239,7 +281,7 @@ and say so.
 ## Handing it over
 
 Tell the user, in a few lines: which note you wrote or upgraded, the
-diagram and its kind, how many claims are single-sourced and where, the open
+diagram and its kind, the explainer page if one was built and where it went, how many claims are single-sourced and where, the open
 decisions and where they went, and what the check and the prose checker
 said. Then ask them to read the note. It counts as checked only after they
 have.
