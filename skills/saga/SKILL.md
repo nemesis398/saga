@@ -232,7 +232,7 @@ page.
   as the config does; when you do not have its palette in a skill or a
   file, say so and stop instead of inventing one.
 - **Readable at 390 px and 1280 px.** Text at 16 px or more, one column that
-  stops at about 46 rem, the figure scaling with the width and its labels
+  stops at about 740 px, the figure scaling with the width and its labels
   still legible on the phone, and no sideways scrolling. Check both widths
   in headless Chrome before you publish. Headless Chrome ignores
   `--window-size` for layout, so load the page in an iframe of the given
@@ -242,7 +242,7 @@ page.
 - **Publish and file.** Where the surface has artifacts (claude.ai), publish
   the file as an artifact. Write the same file next to the note or into
   `saga.explainers`, under the note's name with `.html`, through the path that
-  writes the file itself (the connector's `write_note` in a chat, the disk in
+  writes the file itself (`write_note` of the connector in a chat, the disk in
   Claude Code), read it back and compare. Where there are no artifacts, only
   file it and say so.
 - **The same name rules apply.** Check the page's text and the figure's
