@@ -39,10 +39,12 @@ that refuses dot files and dot folders cannot read it.
 
 When the read fails, tell the user which path you tried and what came back,
 word for word, and ask where the config lives. Do not ask them to create a
-file before you have checked that it is really missing, for example by
-listing the folder or searching the vault for `vault-roles.json`. When the
-file is there but has no `areas` or no `saga` key, stop and name the missing
-key; the README shows the shape. Other keys in the file belong to other
+file before you have checked that it is really missing: list the config's
+folder (the connector's `list_folder` in a chat, the disk in Claude Code) and
+read the file you find there with `read_note`. Searching the vault does not
+help, because the connector's `search_notes` walks only Markdown notes.
+When the file is there but has no `areas` or no `saga` key, stop and name
+the missing key; the README shows the shape. Other keys in the file belong to other
 roles: read them if they help, never change them.
 
 | Key | What it holds |
@@ -107,10 +109,11 @@ three posts quoting the same release note are one source. When only one
 source exists, the claim still goes in, but the sentence says it is
 single-sourced, so the reader can weigh it.
 
-**Read it in this turn, or do not write it.** A source counts when you read
-it now: a vendor's documentation, a standard, release notes, the user's own
-notes in the vault, a file or a system you looked at. Memory is not a source.
-When you cannot reach a page, say so; never cite a page you did not open.
+**Read it in the same session, or do not write it.** A source counts when
+you read it in this session: a vendor's documentation, a standard, release
+notes, the user's own notes in the vault, a file or a system you looked at.
+Memory is not a source. When you cannot reach a page, say so; never cite a
+page you did not open.
 
 **Name the source in the sentence**, with its date, and say in words how
 solid the claim is. Keep these apart:
@@ -179,9 +182,12 @@ not by this skill. Say that it has grown and ask.
 Every topic gets one diagram by default, drawn with the `diagram` skill, in
 the profile from `saga.design.<area>`. Pick the one idea the diagram shows
 and its kind (flow, stack, hub, timeline, compare, before and after) from
-the section on how it fits together. Write the file into `saga.diagrams`,
-under a name that says what it shows, and let the diagram skill render it
-and look at it before you embed it under the summary. The section for
+the section on how it fits together. Let the diagram skill build and
+render it in the sandbox or a scratch folder, never in the vault, and look at
+the render. Only then write the unchanged file into `saga.diagrams` under a
+name that says what it shows (the connector's `write_note` in a chat, the
+disk in Claude Code), read it back and compare it with the file you rendered,
+and embed it under the summary. The section for
 presentations names the figure and its kind.
 
 A work profile may come from a private plugin. When the diagram skill warns
@@ -210,10 +216,15 @@ you file any image (a screenshot from a source, a figure, a picture the user
 sends) and before you write any text, check the image, the diagram's labels
 and your own text for:
 
-- customer, company or person names that are not the user's own;
+- names of customers and colleagues;
+- names of a third party's internal systems;
 - mail addresses;
 - host names, domains, IP addresses and URLs of internal systems;
-- usernames, keys, tokens or anything that looks like a credential.
+- usernames, keys, tokens or anything else that looks like a credential,
+  every one of them.
+
+Public vendors and products, and the authors and publishers of the sources
+you cite, are named as usual: the sources need them.
 
 When an image shows any of these, do not upload it. Tell the user what you
 saw and where in the image, and ask them to crop it or black it out and send
