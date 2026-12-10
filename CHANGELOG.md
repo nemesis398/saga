@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - An explainer page on request: one self-contained HTML file built only from
   the finished note, figure first, in the area's design profile, checked at
