@@ -13,7 +13,7 @@
   h2{font-size:1.25rem;margin:2rem 0 .5rem;color:var(--green)}
   .lead{color:var(--sub);margin:0 0 1.25rem}
   figure{margin:0 0 1rem}
-  figure svg{display:block;width:100%;height:auto}
+  figure svg{display:block;width:100%;max-width:30rem;margin:0 auto;height:auto}
   ol,ul{padding-left:1.4rem}
   li{margin:.4rem 0}
   code{background:var(--surface);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
@@ -23,28 +23,28 @@
 <body>
 <main>
   <h1>How DNS resolution works</h1>
-  <p class="lead">A chain of name servers turns <code>example.org</code> into an IP address, and every answer is cached for a time the owner sets.</p>
   <figure>
-    <svg viewBox="0 0 640 220" role="img" aria-label="A query goes from the application through the stub and recursive resolvers to the root, top-level and authoritative servers, and the answer returns the same way.">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="A query goes from the application through the stub and recursive resolvers to the root, top-level and authoritative servers, and the answer returns the same way.">
       <style>
-        text{font:600 15px system-ui,sans-serif;fill:#cdd6f4;text-anchor:middle}
+        text{font:600 13px system-ui,sans-serif;fill:#cdd6f4;text-anchor:middle}
         .s{font-size:12px;font-weight:400;fill:#a6adc8}
         .b{fill:#313244;stroke:#89b4fa;stroke-width:2}
         .r{fill:#313244;stroke:#a6e3a1;stroke-width:2}
         .a{stroke:#f9e2af;stroke-width:2;fill:none;marker-end:url(#h)}
       </style>
       <defs><marker id="h" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f9e2af"/></marker></defs>
-      <rect width="640" height="220" rx="12" fill="#181825"/>
-      <rect class="b" x="20" y="80" width="110" height="60" rx="8"/><text x="75" y="107">Application</text><text class="s" x="75" y="125">asks once</text>
-      <rect class="b" x="170" y="80" width="110" height="60" rx="8"/><text x="225" y="107">Stub</text><text class="s" x="225" y="125">local cache</text>
-      <rect class="b" x="320" y="80" width="110" height="60" rx="8"/><text x="375" y="107">Recursive</text><text class="s" x="375" y="125">does the work</text>
-      <rect class="r" x="500" y="14" width="120" height="50" rx="8"/><text x="560" y="44">Root</text>
-      <rect class="r" x="500" y="85" width="120" height="50" rx="8"/><text x="560" y="115">.org</text>
-      <rect class="r" x="500" y="156" width="120" height="50" rx="8"/><text x="560" y="180">example.org</text>
-      <path class="a" d="M130 110 H168"/><path class="a" d="M280 110 H318"/>
-      <path class="a" d="M430 98 L498 44"/><path class="a" d="M430 110 H498"/><path class="a" d="M430 122 L498 176"/>
+      <rect width="360" height="240" rx="12" fill="#181825"/>
+      <rect class="b" x="20" y="20" width="140" height="48" rx="8"/><text x="90" y="42">Application</text><text class="s" x="90" y="58">asks once</text>
+      <rect class="b" x="20" y="100" width="140" height="48" rx="8"/><text x="90" y="122">Stub</text><text class="s" x="90" y="138">local cache</text>
+      <rect class="b" x="20" y="180" width="140" height="48" rx="8"/><text x="90" y="202">Recursive</text><text class="s" x="90" y="218">does the work</text>
+      <rect class="r" x="230" y="20" width="110" height="40" rx="8"/><text x="285" y="45">Root</text>
+      <rect class="r" x="230" y="100" width="110" height="40" rx="8"/><text x="285" y="125">.org</text>
+      <rect class="r" x="230" y="180" width="110" height="40" rx="8"/><text x="285" y="205">example.org</text>
+      <path class="a" d="M90 68 V98"/><path class="a" d="M90 148 V178"/>
+      <path class="a" d="M160 190 L228 50"/><path class="a" d="M160 204 L228 122"/><path class="a" d="M160 206 L228 200"/>
     </svg>
   </figure>
+  <p class="lead">A chain of name servers turns <code>example.org</code> into an IP address, and every answer is cached for a time the owner sets.</p>
   <h2>How it fits together</h2>
   <ol>
     <li>The application asks the stub resolver of the operating system.</li>

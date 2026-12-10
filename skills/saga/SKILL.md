@@ -219,12 +219,12 @@ number the note lacks, and keep its sources and its single-source marks. When
 the page needs something the note does not say, fix the note and then the
 page.
 
-- **Figure first.** The note's diagram opens the page, as inline SVG or as a
-  PNG embedded in the file. Use the diagram file from `saga.diagrams`; do not
+- **Figure first.** The note's diagram comes right after the title and
+  before the summary, as inline SVG or as a PNG embedded in the file. Use the diagram file from `saga.diagrams`; do not
   redraw it. A note without a diagram gets one first, as in the section on
   the diagram.
 - **Then the note's sections**, in the note's order and language: the summary
-  as the lead, the steps or parts as headings with short lists.
+  as the lead after the figure, the steps or parts as headings with short lists.
 - **One self-contained file.** One HTML file with its CSS inline in a
   `style` element, no script, no external font, image or stylesheet, and a
   `viewport` meta tag. Colors, fonts and sizes come from the design profile in
@@ -233,15 +233,23 @@ page.
   file, say so and stop instead of inventing one.
 - **Readable at 390 px and 1280 px.** Text at 16 px or more, one column that
   stops at about 740 px, the figure scaling with the width and its labels
-  still legible on the phone, and no sideways scrolling. Check both widths
-  in headless Chrome before you publish. Headless Chrome ignores
-  `--window-size` for layout, so load the page in an iframe of the given
-  width and assert that the frame's `clientWidth` equals it and that
-  `scrollWidth` does not exceed it. `examples/explainer/render.py` does this
-  and writes a screenshot per width. Look at both screenshots.
+  still legible on the phone (the smallest label renders at 11 px or more at
+  a 358 px wide figure, so draw the figure about 360 units wide or stack it),
+  and no sideways scrolling. Check both widths in headless Chrome before you
+  publish. Headless Chrome ignores `--window-size` for layout, so the script
+  `scripts/render.py` in this skill's own directory loads the page in an
+  iframe of the given width, sized to the page's full height with scrollbars
+  hidden, and asserts that the frame's `clientWidth` equals the width, that
+  `scrollWidth` does not exceed it and that the smallest SVG text is 11 px or
+  more. Run `python3 scripts/render.py PAGE.html OUTDIR` from the skill's
+  directory (browser from `$SAGA_BROWSER`, else `chromium`,
+  `chromium-browser` or `google-chrome`); it writes a screenshot per width.
+  Look at both screenshots. Without headless Chrome, publish anyway, write
+  "not measured" in the hand-over and ask the user to look on the phone;
+  never claim "checked".
 - **Publish and file.** Where the surface has artifacts (claude.ai), publish
-  the file as an artifact. Write the same file next to the note or into
-  `saga.explainers`, under the note's name with `.html`, through the path that
+  the file as an artifact. Write the same file into `saga.explainers` when set, otherwise
+  next to the note, under the note's name with `.html`, through the path that
   writes the file itself (`write_note` of the connector in a chat, the disk in
   Claude Code), read it back and compare. Where there are no artifacts, only
   file it and say so.
@@ -249,7 +257,8 @@ page.
   labels as in the next section before you publish or file anything.
 
 The folder `examples/explainer/` in this repository holds a sample note, the
-page built from it in the Catppuccin palette and the render script.
+page built from it in the Catppuccin palette. The render script is
+`scripts/render.py` in this skill.
 
 ## Images and names
 

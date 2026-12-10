@@ -7,8 +7,8 @@
   390 px and 1280 px in headless Chrome, published as an artifact where the
   surface has them and filed in the folder `saga.explainers`.
 - `examples/explainer/`: a sample note on DNS resolution, its explainer in
-  the Catppuccin palette and `render.py`, which measures and screenshots the
-  page at both widths.
+  the Catppuccin palette. `skills/saga/scripts/render.py` measures and
+  screenshots a page at both widths.
 
 ## 0.1.0
 
