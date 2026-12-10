@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- An explainer page on request: one self-contained HTML file built only from
+  the finished note, figure first, in the area's design profile, checked at
+  390 px and 1280 px in headless Chrome, published as an artifact where the
+  surface has them and filed in the folder `saga.explainers`.
+- `examples/explainer/`: a sample note on DNS resolution, its explainer in
+  the Catppuccin palette. `skills/saga/scripts/render.py` measures and
+  screenshots a page at both widths.
+
 ## 0.1.0
 
 - The `saga` skill: researches one topic, asks only what the topic leaves

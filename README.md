@@ -5,7 +5,7 @@ an [Obsidian](https://obsidian.md) vault. You name a topic, and Claude
 researches it, checks every claim against at least two sources, and writes
 the note in the shape your vault uses for that area: a summary first, how
 the parts connect, what to do, material for presentations, and the sources.
-A diagram comes with it by default, a deck when you ask.
+A diagram comes with it by default, a deck or an HTML explainer page when you ask.
 
 The name is Sága's, the Norse goddess who tells Odin what she knows.
 
@@ -29,6 +29,9 @@ The name is Sága's, the Norse goddess who tells Odin what she knows.
   profile can come from a private plugin.
 - **Builds a deck on request** through the deck skill the config names for
   the profile, starting from the note's presentation section.
+- **Builds an explainer page on request**: one self-contained HTML file from
+  the finished note, figure first, checked at phone and desktop width. See
+  [examples/explainer](examples/explainer).
 - **Checks images and text for names.** Customer names, mail addresses, host
   names, IP addresses, URLs and credentials stop an upload, and the skill
   asks you to crop or black them out.
@@ -69,6 +72,7 @@ names out of the path: a vault connector that refuses dot files cannot read
 | `saga.attachments` | the folder for images; `{area}` stands for the area's name |
 | `saga.provenance` | optional: the frontmatter key that gets `saga/<date>` |
 | `saga.decisions` | optional: the role or skill that writes decision notes |
+| `saga.explainers` | optional: the folder for explainer pages, relative to the vault root |
 | `saga.decks.<profile>` | optional: the skill that builds a deck in that profile |
 | `saga.check` | optional: a command that checks the vault |
 

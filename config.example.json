@@ -23,6 +23,7 @@
     "noteType": "concept",
     "keepTypes": ["transaction"],
     "diagrams": "Diagrams",
+    "explainers": "Explainers",
     "attachments": "attachments/{area}",
     "provenance": "generated",
     "decisions": "dossier",
