@@ -14,6 +14,8 @@ page = pathlib.Path(sys.argv[1]).read_text()
 out = pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 failed = False
+base = ["chromium", "--headless", "--no-sandbox", "--disable-gpu",
+        "--allow-file-access-from-files", "--virtual-time-budget=3000"]
 for w in WIDTHS:
     harness = f"""<!doctype html><meta charset=utf-8>
 <style>html,body{{margin:0;background:#000}}iframe{{display:block;border:0;width:{w}px;height:1400px}}</style>
@@ -25,8 +27,6 @@ r.textContent=JSON.stringify({{client:d.clientWidth,scroll:d.scrollWidth}});}};
 </script>"""
     h = out / f"harness-{w}.html"
     h.write_text(harness)
-    base = ["chromium", "--headless", "--no-sandbox", "--disable-gpu",
-            "--allow-file-access-from-files", "--virtual-time-budget=3000"]
     dom = subprocess.run(base + ["--dump-dom", h.as_uri()], capture_output=True, text=True, check=True).stdout
     m = re.search(r'<pre id="r">(\{.*?\})</pre>', dom)
     res = json.loads(html.unescape(m.group(1))) if m else {}
