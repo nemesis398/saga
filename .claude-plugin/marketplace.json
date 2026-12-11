@@ -6,13 +6,13 @@
     "url": "https://github.com/nemesis398"
   },
   "metadata": {
-    "description": "The saga skill for Claude Code, as a marketplace of one."
+    "description": "The saga and map skills, as a marketplace of one plugin."
   },
   "plugins": [
     {
       "name": "saga",
       "source": "./",
-      "description": "Topic research with checked sources, written into an Obsidian vault in each area's shape."
+      "description": "Topic research with checked sources, written into an Obsidian vault in each area's shape, and a click-through topic map of a note as a claude.ai artifact."
     }
   ]
 }

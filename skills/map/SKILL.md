@@ -95,12 +95,21 @@ you say in the hand-over where they differ. Do not mark in the map which
 sentence comes from the note and which does not.
 
 Write plainly, in short sentences. Keep the note's terms and its numbers as
-they are. The rules in `saga`'s section "Images and names" apply to the whole
-map, to the text you add as much as to the text you take from the note: no
-names of customers, colleagues, third-party internal systems, no mail
-addresses, no host names or URLs of internal systems, no credentials. Say "a
-customer's system" instead of the name. If the note itself holds such a name,
-leave it out of the map and say so in the hand-over.
+they are. The map is private to the user, but the note syncs and may be shown
+to others, so these rules hold for the whole map, for the text you add as much
+as for the text you take from the note. The map holds none of:
+
+- names of customers and colleagues;
+- names of a third party's internal systems;
+- mail addresses;
+- host names, domains, IP addresses and URLs of internal systems;
+- usernames, keys, tokens or anything else that looks like a credential.
+
+Public vendors and products, and the authors and publishers of the sources the
+note cites, are named as usual. Say "a customer's system" instead of a name.
+Reserved example names such as `example.org` and documentation addresses are
+fine. If the note itself holds a name from the list, leave it out of the map
+and say so in the hand-over.
 
 ## The overview
 
@@ -116,8 +125,13 @@ The first thing the reader sees:
   Tab key and opens with a tap, a click, Enter or Space. The nodes are in
   the order of the topic when the reader tabs through.
 - The text on the map stays at 12 px or more at 360 px width. Draw the SVG
-  with a `viewBox` about 360 units wide and let it scale, and keep each label
-  to a few words; the detail holds the rest.
+  with a `viewBox` about 360 units wide, set every label to 12 units or more,
+  and let the SVG run the full width of the screen on the phone: give its
+  figure a negative side margin that cancels the page's side padding, so the
+  SVG is as wide as the viewport and 12 units render as 12 px at 360 px (and
+  as 13 px at 390 px). With the padding left on, the SVG is narrower than the
+  screen and the labels shrink below 12 px. Keep each label to a few words;
+  the detail holds the rest.
 
 ## The detail
 
@@ -144,7 +158,9 @@ has no detail.
 
 - One artifact, HTML with its script inline, or React when the artifact type
   asks for it. The note's text and your explanations are embedded in it as
-  data, and the script draws the detail from that data.
+  data, and the script draws the detail from that data. Note text goes into
+  the map as text, never as markup: set it with `textContent` or let React
+  escape it, and never write it in with `innerHTML`.
 - **The page loads nothing from outside.** A claude.ai artifact cannot, and
   the map does not try: no external script, font, stylesheet, image or
   request. The `saga` explainer page has a rule of no script; that rule
@@ -168,18 +184,25 @@ Before you hand the map over, check it and say what you checked:
 
 1. **Coverage.** List the note's headings, steps and list items. For each,
    name the node whose detail holds it, or the node that is it. Everything
-   that is in the note is in the map, in a node or in one node's detail.
+   that is in the note is in the map, in a node or in one node's detail, with
+   two exceptions: the section "for presentations", which is not part of the
+   map, and any name from the list in "Explaining", which you left out and
+   named in the hand-over.
 2. **Contradiction.** Read every explanation you wrote against the note.
    Nothing in the map says the opposite of the note, changes one of its
    numbers or drops a caveat it makes.
 3. **Links.** Every node is on the overview, every link on the overview is
    also in the details of both its nodes, and every button in a detail opens
    a node that exists.
-4. **Names.** The map's text holds none of the names the section "Images
-   and names" of `saga` lists.
+4. **Names.** The map's text, its labels and its link texts hold none of the
+   names in the list in "Explaining".
 5. **Width.** You cannot measure the map at 390 px from inside a chat. Write
    "390 px not measured" in the hand-over, and ask the user to open the map
    on the phone. Never write "checked" for the width.
+6. **Behavior.** You cannot click or press a key in the map from inside a
+   chat. Say that opening a node, the links in a detail, the way back, the
+   Escape key and the focus moves are "not tried", and ask the user to try
+   them. Never write "tested" for them.
 
 When a check fails, fix the map and run the check again. Say what you fixed.
 

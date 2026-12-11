@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "saga",
   "version": "0.2.0",
-  "description": "Topic research in an Obsidian vault: researches one topic, checks every claim against at least two sources, and writes the note in its area's shape with a diagram.",
+  "description": "Topic research in an Obsidian vault: researches one topic, checks every claim against at least two sources, and writes the note in its area's shape with a diagram. A second skill, map, builds a click-through topic map of a finished note as an artifact on claude.ai.",
   "author": {
     "name": "nemesis398",
     "url": "https://github.com/nemesis398"

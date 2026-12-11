@@ -14,8 +14,8 @@
   h3{font-size:1.1rem;margin:1.5rem 0 .25rem;color:var(--mauve)}
   h2:focus{outline:none}
   .lead{color:var(--sub);margin:0 0 1rem}
-  .hint{color:var(--sub);font-size:.95rem;margin:.75rem 0 0;text-align:center}
-  figure{margin:0}
+  .hint{color:var(--sub);font-size:1rem;margin:.75rem 0 0;text-align:center}
+  figure{margin:0 -1rem}
   figure svg{display:block;width:100%;max-width:30rem;margin:0 auto;height:auto}
   .node{cursor:pointer;outline:none}
   .node rect{transition:fill .15s}
@@ -32,7 +32,7 @@
   .links li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
   .links .rel{color:var(--sub)}
   .back{margin:.25rem 0 .5rem}
-  .src{color:var(--sub);font-size:.95rem}
+  .src{color:var(--sub);font-size:1rem}
   [hidden]{display:none}
 </style>
 </head>
@@ -124,7 +124,7 @@
     <p class="hint">Numbers show the order of a lookup. Dashed arrows carry the answer back. Dotted lines lead to the cache. Tap a part to read about it.</p>
   </section>
 
-  <section id="detail" hidden aria-live="polite">
+  <section id="detail" hidden>
     <button type="button" class="back" id="back">Back to the map</button>
     <h2 id="dt" tabindex="-1"></h2>
     <div id="db"></div>
@@ -313,11 +313,10 @@
   }
   function close() {
     if (!current) return;
-    var from = current;
     current = null;
     detail.hidden = true;
     overview.hidden = false;
-    var g = document.querySelector('.node[data-id="' + (last || from) + '"]');
+    var g = document.querySelector('.node[data-id="' + last + '"]');
     if (g) g.focus();
   }
 
