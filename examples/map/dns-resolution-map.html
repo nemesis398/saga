@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How DNS resolution works: a map</title>
+<style>
+  :root{--base:#1e1e2e;--mantle:#181825;--surface:#313244;--surface2:#45475a;--text:#cdd6f4;--sub:#a6adc8;--blue:#89b4fa;--green:#a6e3a1;--yellow:#f9e2af;--mauve:#cba6f7;--pink:#f5c2e7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--base);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+  main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+  h1{font-size:clamp(1.5rem,5vw,2.25rem);line-height:1.2;margin:0 0 .5rem;color:var(--blue)}
+  h2{font-size:1.5rem;line-height:1.25;margin:1rem 0 .5rem;color:var(--green)}
+  h3{font-size:1.1rem;margin:1.5rem 0 .25rem;color:var(--mauve)}
+  h2:focus{outline:none}
+  .lead{color:var(--sub);margin:0 0 1rem}
+  .hint{color:var(--sub);font-size:.95rem;margin:.75rem 0 0;text-align:center}
+  figure{margin:0}
+  figure svg{display:block;width:100%;max-width:30rem;margin:0 auto;height:auto}
+  .node{cursor:pointer;outline:none}
+  .node rect{transition:fill .15s}
+  .node:hover rect{fill:var(--surface2)}
+  .node:focus-visible rect{stroke:var(--pink);stroke-width:4}
+  p{margin:.5rem 0}
+  ul,ol{padding-left:1.4rem;margin:.25rem 0}
+  li{margin:.4rem 0}
+  code{background:var(--surface);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+  button{font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--blue);border-radius:8px;min-height:44px;padding:.4rem .9rem;cursor:pointer}
+  button:hover{background:var(--surface2)}
+  button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+  .links{list-style:none;padding:0}
+  .links li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .links .rel{color:var(--sub)}
+  .back{margin:.25rem 0 .5rem}
+  .src{color:var(--sub);font-size:.95rem}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>How DNS resolution works</h1>
+  <p class="lead">A chain of name servers turns <code>example.org</code> into an IP address, and every answer is cached for a time the owner sets.</p>
+
+  <section id="overview" aria-label="Map">
+    <figure>
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="group" aria-label="Map of a DNS lookup. Eight parts, each one opens its detail.">
+        <style>
+          text{font:600 13px system-ui,sans-serif;fill:#cdd6f4;text-anchor:middle;pointer-events:none}
+          .s{font-size:12px;font-weight:400;fill:#a6adc8}
+          .b{fill:#313244;stroke:#89b4fa;stroke-width:2}
+          .r{fill:#313244;stroke:#a6e3a1;stroke-width:2}
+          .c{fill:#313244;stroke:#cba6f7;stroke-width:2}
+          .t{fill:#313244;stroke:#f9e2af;stroke-width:2}
+          .e{stroke:#f9e2af;stroke-width:2;fill:none}
+          .ret{stroke:#f9e2af;stroke-width:2;fill:none;stroke-dasharray:5 4}
+          .k{stroke:#cba6f7;stroke-width:2;fill:none;stroke-dasharray:2 4}
+          .n{fill:#f9e2af}
+          .nt{font-size:12px;font-weight:700;fill:#1e1e2e}
+        </style>
+        <defs>
+          <marker id="h" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f9e2af"/></marker>
+          <marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#cba6f7"/></marker>
+        </defs>
+        <rect width="360" height="400" rx="12" fill="#181825"/>
+
+        <g id="links" fill="none">
+          <path class="e" data-from="center" data-to="app" d="M106 54 V88" marker-end="url(#h)"/>
+          <path class="e" data-from="app" data-to="stub" d="M106 134 V168" marker-end="url(#h)"/>
+          <path class="e" data-from="stub" data-to="rec" d="M106 214 V248" marker-end="url(#h)"/>
+          <path class="e" data-from="rec" data-to="root" d="M166 262 L238 212" marker-end="url(#h)"/>
+          <path class="e" data-from="rec" data-to="tld" d="M166 272 L238 272" marker-end="url(#h)"/>
+          <path class="e" data-from="rec" data-to="auth" d="M166 282 L238 332" marker-end="url(#h)"/>
+          <path class="ret" data-from="rec" data-to="stub" d="M46 280 H30 V200 H44" marker-end="url(#h)"/>
+          <path class="ret" data-from="stub" data-to="app" d="M70 170 V136" marker-end="url(#h)"/>
+          <path class="k" data-from="stub" data-to="cache" d="M46 182 H12 V362 H44" marker-end="url(#m)"/>
+          <path class="k" data-from="rec" data-to="cache" d="M106 294 V338" marker-end="url(#m)"/>
+          <path class="k" data-from="auth" data-to="cache" d="M238 352 H168" marker-end="url(#m)"/>
+        </g>
+
+        <g class="nb" aria-hidden="true">
+          <circle class="n" cx="106" cy="151" r="9"/><text class="nt" x="106" y="155.5">1</text>
+          <circle class="n" cx="106" cy="231" r="9"/><text class="nt" x="106" y="235.5">2</text>
+          <circle class="n" cx="202" cy="237" r="9"/><text class="nt" x="202" y="241.5">3</text>
+          <circle class="n" cx="202" cy="272" r="9"/><text class="nt" x="202" y="276.5">4</text>
+          <circle class="n" cx="202" cy="307" r="9"/><text class="nt" x="202" y="311.5">5</text>
+          <circle class="n" cx="30" cy="240" r="9"/><text class="nt" x="30" y="244.5">6</text>
+          <circle class="n" cx="70" cy="153" r="9"/><text class="nt" x="70" y="157.5">6</text>
+        </g>
+
+        <g class="node" data-id="center" tabindex="0" role="button" aria-label="From a name to an IP address, the whole lookup in short. Opens its detail.">
+          <rect class="t" x="46" y="10" width="294" height="44" rx="8"/>
+          <text x="193" y="29">example.org to an IP address</text><text class="s" x="193" y="45">the whole lookup in short</text>
+        </g>
+        <g class="node" data-id="app" tabindex="0" role="button" aria-label="Application. Opens its detail.">
+          <rect class="b" x="46" y="90" width="120" height="44" rx="8"/>
+          <text x="106" y="109">Application</text><text class="s" x="106" y="125">asks once</text>
+        </g>
+        <g class="node" data-id="stub" tabindex="0" role="button" aria-label="Stub resolver. Opens its detail.">
+          <rect class="b" x="46" y="170" width="120" height="44" rx="8"/>
+          <text x="106" y="189">Stub resolver</text><text class="s" x="106" y="205">local cache</text>
+        </g>
+        <g class="node" data-id="rec" tabindex="0" role="button" aria-label="Recursive resolver. Opens its detail.">
+          <rect class="b" x="46" y="250" width="120" height="44" rx="8"/>
+          <text x="106" y="269">Recursive</text><text class="s" x="106" y="285">does the work</text>
+        </g>
+        <g class="node" data-id="root" tabindex="0" role="button" aria-label="Root server. Opens its detail.">
+          <rect class="r" x="240" y="190" width="100" height="44" rx="8"/>
+          <text x="290" y="209">Root server</text><text class="s" x="290" y="225">points to .org</text>
+        </g>
+        <g class="node" data-id="tld" tabindex="0" role="button" aria-label="Top-level domain server for .org. Opens its detail.">
+          <rect class="r" x="240" y="250" width="100" height="44" rx="8"/>
+          <text x="290" y="269">TLD server</text><text class="s" x="290" y="285">.org</text>
+        </g>
+        <g class="node" data-id="auth" tabindex="0" role="button" aria-label="Authoritative server. Opens its detail.">
+          <rect class="r" x="240" y="310" width="100" height="44" rx="8"/>
+          <text x="290" y="329">Authoritative</text><text class="s" x="290" y="345">example.org</text>
+        </g>
+        <g class="node" data-id="cache" tabindex="0" role="button" aria-label="Cache and TTL. Opens its detail.">
+          <rect class="c" x="46" y="340" width="122" height="44" rx="8"/>
+          <text x="107" y="359">Cache and TTL</text><text class="s" x="107" y="375">copies expire</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="hint">Numbers show the order of a lookup. Dashed arrows carry the answer back. Dotted lines lead to the cache. Tap a part to read about it.</p>
+  </section>
+
+  <section id="detail" hidden aria-live="polite">
+    <button type="button" class="back" id="back">Back to the map</button>
+    <h2 id="dt" tabindex="-1"></h2>
+    <div id="db"></div>
+  </section>
+</main>
+<script>
+(function(){
+  var NODES = {
+    center: {
+      title: "From a name to an IP address",
+      text: [
+        "A program that wants to reach `example.org` needs an IP address, because networks move packets to addresses and not to names. The computer asks a chain of name servers until one of them knows the answer.",
+        "Every answer is cached for a time the owner of the name sets. That is why most lookups never need the whole chain."
+      ],
+      listTitle: "The path in six steps",
+      list: [
+        "The application asks the stub resolver of the operating system.",
+        "The stub resolver checks its cache and, on a miss, asks the recursive resolver.",
+        "The recursive resolver asks a root server, which names the servers for `.org`.",
+        "It asks a server of `.org`, which names the authoritative servers for `example.org`.",
+        "It asks an authoritative server, which answers with the record itself.",
+        "The recursive resolver caches the record and returns it to the stub resolver, which hands it to the application."
+      ],
+      sources: ["RFC 1034, Domain Names: Concepts and Facilities.", "RFC 1035, Domain Names: Implementation and Specification."]
+    },
+    app: {
+      title: "Application",
+      text: [
+        "The program that needs an address, for example a browser that wants to open `example.org`. It does not do the lookup itself. It asks the stub resolver of the operating system once and waits for the answer."
+      ],
+      listTitle: "Its steps",
+      list: [
+        "Asks the stub resolver of the operating system (step 1).",
+        "Gets the address from the stub resolver when the lookup is done (step 6)."
+      ]
+    },
+    stub: {
+      title: "Stub resolver",
+      text: [
+        "A small part of the operating system. It does not walk the chain of servers. It looks in its own cache first, and when the name is not there it passes the question on to a recursive resolver, usually run by the network or the provider.",
+        "Think of it as the front desk: it answers what it already knows and hands on the rest."
+      ],
+      listTitle: "Its steps",
+      list: [
+        "Takes the question from the application (step 1).",
+        "Checks its cache and, on a miss, asks the recursive resolver (step 2).",
+        "Hands the answer to the application (step 6)."
+      ]
+    },
+    rec: {
+      title: "Recursive resolver",
+      text: [
+        "The part that does the work. It starts at the top and asks server after server. Each answer points it one level closer, until it holds the record itself. Then it keeps a copy and sends the answer back down the way it came.",
+        "Many machines usually share one recursive resolver, so its cache saves a lot of repeated lookups."
+      ],
+      listTitle: "Its steps",
+      list: [
+        "Asks a root server and learns the servers for `.org` (step 3).",
+        "Asks a server of `.org` and learns the authoritative servers for `example.org` (step 4).",
+        "Asks an authoritative server and gets the record (step 5).",
+        "Caches the record and returns it to the stub resolver (step 6)."
+      ]
+    },
+    root: {
+      title: "Root server",
+      text: [
+        "The top of the lookup. It does not know the address of `example.org`. It knows which servers are in charge of each top-level domain such as `.org`, and that is its whole answer: ask those servers next."
+      ],
+      listTitle: "Its steps",
+      list: [
+        "Takes the question from the recursive resolver (step 3).",
+        "Answers with the servers for the top-level domain (`.org`)."
+      ]
+    },
+    tld: {
+      title: "Top-level domain server (.org)",
+      text: [
+        "The next level down. It does not hold the address either. It knows who is in charge of `example.org` and names the authoritative servers for it. The lookup has now narrowed from every name to one name."
+      ],
+      listTitle: "Its steps",
+      list: [
+        "Takes the question from the recursive resolver (step 4).",
+        "Answers with the authoritative servers for `example.org`."
+      ]
+    },
+    auth: {
+      title: "Authoritative server",
+      text: [
+        "The server that is in charge of `example.org` and holds the real record. It is the last stop of the lookup.",
+        "Only this server holds the truth. Every other server on the path holds a copy that may be out of date until its TTL ends."
+      ],
+      listTitle: "Its steps",
+      list: [
+        "Takes the question from the recursive resolver (step 5).",
+        "Answers with the record itself, with its TTL."
+      ]
+    },
+    cache: {
+      title: "Cache and TTL",
+      text: [
+        "A cache keeps answers so that the same question does not travel the whole chain again. The stub resolver and the recursive resolver each have one.",
+        "Each record carries a time to live (TTL). A cache must drop the record when the TTL runs out and ask again. The consequence: after a change at the authoritative server, a cached copy shows the old value until its TTL ends."
+      ],
+      listTitle: "Good to know",
+      unordered: true,
+      list: [
+        "Each record carries a TTL. A cache must drop the record when it runs out.",
+        "Only the authoritative server holds the truth. Every other server holds a copy that may be out of date until its TTL ends.",
+        "A negative answer (\"this name does not exist\") is cached too."
+      ]
+    }
+  };
+
+  // [from, to, label shown in the detail of `from`, label shown in the detail of `to`]
+  var LINKS = [
+    ["center", "app", "starts with", "is the start of"],
+    ["app", "stub", "asks", "is asked by"],
+    ["stub", "rec", "on a miss asks", "is asked by"],
+    ["rec", "root", "asks first", "is asked first by"],
+    ["rec", "tld", "then asks", "is asked by"],
+    ["rec", "auth", "finally asks", "is asked by"],
+    ["rec", "stub", "returns the answer to", "gets the answer from"],
+    ["stub", "app", "hands the answer to", "gets the answer from"],
+    ["stub", "cache", "checks first", "is checked first by"],
+    ["rec", "cache", "keeps answers in", "keeps its answers for"],
+    ["auth", "cache", "gives the TTL to", "gets its TTL from"]
+  ];
+
+  var TXT = {back: "Back to the map", links: "Connects to", sources: "Sources"};
+
+  var overview = document.getElementById("overview"),
+      detail = document.getElementById("detail"),
+      title = document.getElementById("dt"),
+      body = document.getElementById("db"),
+      back = document.getElementById("back"),
+      current = null, last = null;
+
+  function inline(parent, s) {
+    s.split("`").forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) { var c = document.createElement("code"); c.textContent = part; parent.appendChild(c); }
+      else parent.appendChild(document.createTextNode(part));
+    });
+  }
+  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  function render(id) {
+    var n = NODES[id];
+    title.textContent = n.title;
+    body.textContent = "";
+    n.text.forEach(function (t) { var p = el("p"); inline(p, t); body.appendChild(p); });
+    if (n.list) {
+      var h = el("h3"); h.textContent = n.listTitle; body.appendChild(h);
+      var ol = el(n.unordered ? "ul" : "ol");
+      n.list.forEach(function (t) { var li = el("li"); inline(li, t); ol.appendChild(li); });
+      body.appendChild(ol);
+    }
+    var rel = [];
+    LINKS.forEach(function (l) {
+      if (l[0] === id) rel.push([l[1], l[2]]);
+      else if (l[1] === id) rel.push([l[0], l[3]]);
+    });
+    var h2 = el("h3"); h2.textContent = TXT.links; body.appendChild(h2);
+    var ul = el("ul", "links");
+    rel.forEach(function (r) {
+      var li = el("li"), s = el("span", "rel"), b = el("button");
+      s.textContent = r[1]; b.type = "button"; b.textContent = NODES[r[0]].title; b.setAttribute("data-open", r[0]);
+      li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    if (n.sources) {
+      var hs = el("h3"); hs.textContent = TXT.sources; body.appendChild(hs);
+      n.sources.forEach(function (t) { var p = el("p", "src"); p.textContent = t; body.appendChild(p); });
+    }
+  }
+
+  function open(id) {
+    if (!NODES[id]) return;
+    if (!current) last = id;
+    current = id;
+    render(id);
+    overview.hidden = true;
+    detail.hidden = false;
+    window.scrollTo(0, 0);
+    title.focus();
+  }
+  function close() {
+    if (!current) return;
+    var from = current;
+    current = null;
+    detail.hidden = true;
+    overview.hidden = false;
+    var g = document.querySelector('.node[data-id="' + (last || from) + '"]');
+    if (g) g.focus();
+  }
+
+  document.getElementById("map").addEventListener("click", function (e) {
+    var g = e.target.closest(".node");
+    if (g) open(g.getAttribute("data-id"));
+  });
+  document.getElementById("map").addEventListener("keydown", function (e) {
+    var g = e.target.closest(".node");
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(g.getAttribute("data-id")); }
+  });
+  body.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-open]");
+    if (b) open(b.getAttribute("data-open"));
+  });
+  back.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>
+</body>
+</html>
