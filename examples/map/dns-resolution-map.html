@@ -253,7 +253,7 @@
     ["auth", "cache", "gives the TTL to", "gets its TTL from"]
   ];
 
-  var TXT = {back: "Back to the map", links: "Connects to", sources: "Sources"};
+  var TXT = {links: "Connects to", sources: "Sources"};
 
   var overview = document.getElementById("overview"),
       detail = document.getElementById("detail"),
@@ -287,7 +287,7 @@
       if (l[0] === id) rel.push([l[1], l[2]]);
       else if (l[1] === id) rel.push([l[0], l[3]]);
     });
-    var h2 = el("h3"); h2.textContent = TXT.links; body.appendChild(h2);
+    var hl = el("h3"); hl.textContent = TXT.links; body.appendChild(hl);
     var ul = el("ul", "links");
     rel.forEach(function (r) {
       var li = el("li"), s = el("span", "rel"), b = el("button");
