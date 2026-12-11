@@ -247,12 +247,12 @@ page.
   Look at both screenshots. Without headless Chrome, publish anyway, write
   "not measured" in the hand-over and ask the user to look on the phone;
   never claim "checked".
-- **Publish and file.** Where the surface has artifacts (claude.ai), publish
-  the file as an artifact. Write the same file into `saga.explainers` when set, otherwise
-  next to the note, under the note's name with `.html`, through the path that
-  writes the file itself (`write_note` of the connector in a chat, the disk in
-  Claude Code), read it back and compare. Where there are no artifacts, only
-  file it and say so.
+- **File it, and do not publish it.** Write the file into `saga.explainers`
+  when set, otherwise next to the note, under the note's name with `.html`,
+  through the path that writes the file itself (`write_note` of the connector
+  in a chat, the disk in Claude Code), read it back and compare. The explainer
+  is filed in the vault only and is never published as an artifact: a
+  claude.ai artifact of a topic is the `map` skill's.
 - **The same name rules apply.** Check the page's text and the figure's
   labels as in the next section before you publish or file anything.
 
