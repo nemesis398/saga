@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - An explainer page on request: one self-contained HTML file built only from
   the finished note, figure first, in the area's design profile, checked at
@@ -9,6 +9,16 @@
 - `examples/explainer/`: a sample note on DNS resolution, its explainer in
   the Catppuccin palette. `skills/saga/scripts/render.py` measures and
   screenshots a page at both widths.
+- The explainer page is filed in the vault only and is never published as an
+  artifact: a claude.ai artifact of a topic is the map skill's.
+- The `map` skill: a chat on claude.ai reads one note through the vault
+  connector and builds a click-through artifact from it, an overview of the
+  parts of the topic and how they connect, with a detail for every part. It
+  explains in its own words, adds background, never contradicts the note,
+  loads nothing from outside, and checks coverage and links before it hands
+  the map over.
+- `examples/map/`: a map built from the sample DNS note, in the Catppuccin
+  Mocha palette.
 
 ## 0.1.0
 
