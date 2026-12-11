@@ -31,7 +31,16 @@ The name is Sága's, the Norse goddess who tells Odin what she knows.
   the profile, starting from the note's presentation section.
 - **Builds an explainer page on request**: one self-contained HTML file from
   the finished note, figure first, checked at phone and desktop width. See
-  [examples/explainer](examples/explainer).
+  [examples/explainer](examples/explainer). The page is filed in the vault
+  and never published as an artifact.
+- **Builds a topic map, with the `map` skill.** On claude.ai, a chat reads one
+  note through the vault connector and builds a click-through artifact from it:
+  an overview that shows the parts of the topic and how they connect, and a
+  detail for every part that leads on to the parts it links to. The map is for
+  learning the topic: Claude explains in its own words and adds background, and
+  nothing in it contradicts the note. It works by touch and keyboard, and the
+  chat says what it checked and that 390 px is not measured. See
+  [examples/map](examples/map).
 - **Checks images and text for names.** Customer names, mail addresses, host
   names, IP addresses, URLs and credentials stop an upload, and the skill
   asks you to crop or black them out.

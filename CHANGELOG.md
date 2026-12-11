@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0
+
+- The explainer page is filed in the vault only and is never published as an
+  artifact: a claude.ai artifact of a topic is the map skill's.
+- The `map` skill: a chat on claude.ai reads one note through the vault
+  connector and builds a click-through artifact from it, an overview of the
+  parts of the topic and how they connect, with a detail for every part. It
+  explains in its own words, adds background, never contradicts the note,
+  loads nothing from outside, and checks coverage and links before it hands
+  the map over.
+- `examples/map/`: a map built from the sample DNS note, in the Catppuccin
+  Mocha palette.
+
 ## 0.2.0
 
 - An explainer page on request: one self-contained HTML file built only from
