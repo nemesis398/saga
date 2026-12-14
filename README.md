@@ -1,13 +1,18 @@
 # saga
 
-A [Claude Code](https://claude.com/claude-code) skill for topic research in
-an [Obsidian](https://obsidian.md) vault. You name a topic, and Claude
-researches it, checks every claim against at least two sources, and writes
-the note in the shape your vault uses for that area: a summary first, how
-the parts connect, what to do, material for presentations, and the sources.
-A diagram comes with it by default, a deck or an HTML explainer page when you ask.
+You name a topic, and Claude researches it, checks every claim against two sources, and writes an [Obsidian](https://obsidian.md) note with a diagram. A skill for [Claude Code](https://claude.com/claude-code).
+
+![A topic map of DNS resolution: the parts of the topic and how they connect, each one opens its own detail](examples/map/map.webp)
+
+## Why
+
+An answer in a chat is gone the next time you need it, and nobody can tell which half of it was guessed. A note stays. It names its sources, says which claim has only one, and carries the date of every version and price.
 
 The name is Sága's, the Norse goddess who tells Odin what she knows.
+
+## An example
+
+The topic is "How DNS resolution works". This is the [note](examples/explainer/how-dns-resolution-works.md), a page that [explains it](examples/explainer/dns-resolution.html), and a [map](examples/map/dns-resolution-map.html) to click through, which is the picture above.
 
 ## What it does
 
